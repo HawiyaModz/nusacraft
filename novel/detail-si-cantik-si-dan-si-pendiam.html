@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Si Cantik Dan Si Pendiam</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f8f8;
+    }
+    .container {
+        padding: 16px;
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        background-color: #d3d3b8;
+        padding: 8px;
+    }
+    .header i {
+        font-size: 24px;
+        margin-right: 16px;
+        cursor: pointer;
+    }
+    .header img {
+        border-radius: 8px;
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        margin-right: 8px;
+    }
+    .header .title {
+        font-size: 24px;
+        font-weight: bold;
+    }
+    .header .subtitle {
+        font-size: 14px;
+        color: #888;
+    }
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 16px 0;
+    }
+    .tag {
+        background-color: #f0f0f0;
+        border-radius: 16px;
+        padding: 8px 16px;
+        margin: 4px;
+        font-size: 14px;
+    }
+    .summary {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 16px;
+    }
+    .content {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+    .content h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    .content p {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.6;
+    }
+    .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+    }
+    .footer .reading {
+        display: flex;
+        align-items: center;
+    }
+    .footer .reading img {
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        margin-right: 4px;
+    }
+    .footer .reading span {
+        font-size: 14px;
+        color: #888;
+    }
+    .footer .button {
+        background-color: #000;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .footer .button:hover {
+        background-color: #333;
+    }
+    .footer .like {
+        font-size: 24px;
+        color: #888;
+    }
+
+    /* Tambahan untuk popup */
+    .popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+    }
+    .popup {
+        background-color: #fff;
+        width: 80%;
+        max-width: 400px;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .popup h3 {
+        margin-top: 0;
+    }
+    .popup ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 300px; /* Atur tinggi maksimum yang diinginkan */
+        overflow-y: auto; /* Menambahkan scroll jika melebihi tinggi */
+    }
+    .popup ul li {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+    .popup ul li a {
+        text-decoration: none;
+        color: #333;
+    }
+    .popup ul li a:hover {
+        text-decoration: underline;
+    }
+    .close-popup {
+        text-align: right;
+        font-size: 14px;
+        color: #888;
+        cursor: pointer;
+    }
+    .close-popup:hover {
+        color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <i class="fas fa-arrow-left" onclick="goBack()"></i>
+    <img alt="Si Tulus Yang Sederhana" src="https://itzpire.com/file/c74a2f0063e8.jpg"/>
+    <div>
+      <div class="title">Si Cantik Dan Si Pendiam</div>
+      <div class="subtitle">Meisya | 17+</div>
+    </div>
+  </div>
+
+  <!-- Kontainer Utama -->
+  <div class="container">
+    <div class="tags">
+      <div class="tag">Kuliah</div>
+      <div class="tag">Romansa</div>
+      <div class="tag">Fiksi Remaja</div>
+      <div class="tag">Musuh</div>
+    </div>
+    <div class="summary">
+      Kisah Meisya, mahasiswi cantik yang menjadi pusat perhatian banyak pria, dan Hadi, pemuda pendiam yang perlahan mencuri hatinya...
+    </div>
+    <div class="content">
+      <h2>Bab 1: Awal Cerita di Cahaya Nusantara</h2>
+      <p>Meisya Putri Amalia melangkah keluar dari pintu gerbang kampus dengan senyum yang mengembang. Seperti biasa, ia mengenakan hijab pastel yang selalu membuatnya terlihat anggun....</p>
+      <a href="../../cerita/Si Cantik dan si Pendiam/bab1.html" style="text-decoration: none; color: black;">Selengkapnya</a>
+    </div>
+    <!-- Button daftar bab -->
+    <div class="button" id="showPopup">
+      <span>&#9776; Daftar Bab</span>
+      <span>39 Bab &gt;</span>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup">
+      <div class="close-popup" id="closePopup">Tutup ✖</div>
+      <h3>Daftar Bab</h3>
+      <ul>
+    <li><a href="../../cerita/Si Cantik dan si Pendiam/bab1.html">Bab 1: Awal Cerita di Cahaya Nusantara</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab2.html">Bab 2: Perhatian yang Tak Terduga</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab3.html">Bab 3: Pertemuan Pertama yang Tak Terduga</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab4.html">Bab 4: Teka-Teki yang Mulai Terjawab</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab5.html">Bab 5: Sebuah Awal yang Tak Terduga</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab6.html">Bab 6: Awal Kedekatan yang Tidak Terencana</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab7.html">Bab 7: Isyarat yang Tak Terucapkan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab8.html">Bab 8: Ketidaksengajaan yang Membawa Cerita</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab9.html">Bab 9: Langkah Kecil yang Berarti</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab10.html">Bab 10: Sinyal yang Tak Terduga</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab11.html">Bab 11: Pertemuan yang Tak Direncanakan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab12.html">Bab 12: Harapan yang Mulai Tumbuh</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab13.html">Bab 13: Kejutan di Tengah Hujan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab14.html">Bab 14: Percakapan yang Terbuka</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab15.html">Bab 15: Getaran yang Mulai Nyata</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab16.html">Bab 16: Langkah yang Lebih Dekat</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab17.html">Bab 17: Pengakuan yang Tertunda</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab18.html">Bab 18: Keberanian yang Mulai Tumbuh</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab19.html">Bab 19: Langkah Kecil Menuju Harapan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab20.html">Bab 20: Dalam Keheningan yang Bermakna</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab21.html">Bab 21: Percikan dalam Diam</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab22.html">Bab 22: Langkah yang Semakin Dekat</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab23.html">Bab 23: Keberanian untuk Memulai</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab24.html">Bab 24: Rasa yang Mulai Tersirat</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab25.html">Bab 25: Awal dari Sebuah Keputusan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab26.html">Bab 26: Perjalanan Baru Dimulai</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab27.html">Bab 27: Langkah Baru</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab28.html">Bab 28: Senyuman yang Tertinggal</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab29.html">Bab 29: Senja yang Membawa Rindu</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab30.html">Bab 30: Hati yang Kian Dekat</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab31.html">Bab 31: Ketulusan yang Mulai Terbaca</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab32.html">Bab 32: Langkah yang Semakin Dekat</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab33.html">Bab 33: Isyarat yang Mulai Terlihat</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab34.html">Bab 34: Tanda-Tanda yang Semakin Jelas</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab35.html">Bab 35: Cahaya dalam Kebersamaan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab36.html">Bab 36: Pertanyaan di Tengah Keheningan</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab37.html">Bab 37: Sebuah Pengakuan di Bawah Langit Senja</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab38.html">Bab 38: Langkah Kecil Menuju Kepastian</a></li>
+        <li><a href="../../cerita/Si Cantik dan si Pendiam/bab39.html">Bab 39: Coming Soon</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function goBack() {
+        window.history.back();
+    }
+
+    const showPopup = document.getElementById('showPopup');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const closePopup = document.getElementById('closePopup');
+
+    showPopup.addEventListener('click', () => {
+        popupOverlay.style.display = 'flex';
+    });
+
+    closePopup.addEventListener('click', () => {
+        popupOverlay.style.display = 'none';
+    });
+
+    popupOverlay.addEventListener('click', (e) => {
+        if (e.target === popupOverlay) {
+            popupOverlay.style.display = 'none';
+        }
+    });
+  </script>
+</body>
+</html>
