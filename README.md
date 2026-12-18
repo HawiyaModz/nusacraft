@@ -1,2 +1,0 @@
-# ceritaku
-cerita buatan ku
